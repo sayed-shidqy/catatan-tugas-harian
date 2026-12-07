@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Tugas Harian - LiquidGlass Burgundy</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Ambient Light Orbs for LiquidGlass depth -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header glass-panel">
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h1>Catatan Tugas Harian</h1>
+            </div>
+            <p class="subtitle">Kelola aktivitas harian Anda dengan antarmuka LiquidGlass yang elegan dan profesional.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="app-grid">
+            <!-- Form Section -->
+            <section class="glass-card form-card">
+                <h2><i class="fa-solid fa-pen-nib"></i> Tambah Tugas Baru</h2>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-title">Judul Tugas <span class="required">*</span></label>
+                        <input type="text" id="task-title" placeholder="Contoh: Menyelesaikan Proyek Semester 6" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-desc">Deskripsi (Opsional)</label>
+                        <textarea id="task-desc" rows="3" placeholder="Contoh: Integrasikan API, uji animasi LiquidGlass, dan validasi unit test..."></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <span class="btn-text"><i class="fa-solid fa-sparkles"></i> Simpan Tugas</span>
+                        <span class="spinner" style="display: none;"><i class="fa-solid fa-circle-notch fa-spin"></i> Menyimpan...</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tasks List Section -->
+            <section class="glass-card list-card">
+                <div class="list-header">
+                    <h2><i class="fa-solid fa-list-check"></i> Daftar Tugas</h2>
+                    <div class="list-actions">
+                        <span id="task-count" class="badge-count">0 Tugas</span>
+                        <button id="refresh-btn" class="btn btn-icon" title="Muat Ulang Data"><i class="fa-solid fa-arrows-rotate"></i></button>
+                    </div>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-filter="all">Semua</button>
+                    <button class="tab-btn" data-filter="pending">Belum Selesai</button>
+                    <button class="tab-btn" data-filter="completed">Selesai</button>
+                </div>
+
+                <!-- Tasks Container -->
+                <div id="tasks-container">
+                    <!-- Skeleton Loading Template -->
+                    <div class="skeleton-container" id="skeleton-loader">
+                        <div class="skeleton-item glass-skeleton">
+                            <div class="skeleton-line title"></div>
+                            <div class="skeleton-line desc"></div>
+                        </div>
+                        <div class="skeleton-item glass-skeleton">
+                            <div class="skeleton-line title"></div>
+                            <div class="skeleton-line desc"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Catatan Tugas Harian &bull; LiquidGlass Edition &bull; Tugas Kuliah Semester 6</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
